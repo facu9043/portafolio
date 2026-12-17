@@ -341,17 +341,10 @@ main {
   font-weight: 400;
 }
 
-/* Uso de flexbox — apilado en celular, en los extremos desde 640px */
+/* Uso de flexbox — centra el texto */
 .pie__contenido {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  text-align: center;
-}
-
-.pie__nota {
-  color: rgba(244, 240, 234, 0.7);
+  justify-content: center;
 }
 
 /* ==========================================================================
@@ -1037,11 +1030,6 @@ main {
 
   .contacto h2 {
     font-size: 48px;
-  }
-
-  .pie__contenido {
-    flex-direction: row;
-    justify-content: space-between;
   }
 }
 
