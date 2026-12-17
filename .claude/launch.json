@@ -7,6 +7,12 @@
       "runtimeArgs": ["/c", "set PATH=C:\\Program Files\\nodejs;%PATH% && npm run dev"],
       "port": 5173,
       "autoPort": true
+    },
+    {
+      "name": "entrega-academica",
+      "runtimeExecutable": "cmd.exe",
+      "runtimeArgs": ["/c", "set PATH=C:\\Program Files\\nodejs;%PATH% && npx vite entrega-academica --port 5180 --strictPort"],
+      "port": 5180
     }
   ]
 }

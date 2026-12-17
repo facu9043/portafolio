@@ -1,0 +1,1132 @@
+/* ==========================================================================
+   PORTAFOLIO — FACUNDO BENÍTEZ
+   Hoja de estilos externa, escrita en CSS puro (sin frameworks).
+
+   ÍNDICE
+   1. Variables (paleta y tipografías)
+   2. Fuentes
+   3. Reset
+   4. Tipografía base
+   5. Layout (contenedor, fondo, encabezado, secciones, pie)
+   6. Componentes
+   7. Animaciones
+   8. Responsive (mobile first: 640px, 768px y 1024px)
+   9. Accesibilidad: movimiento reducido
+
+   Los estilos de las partes 1 a 6 son los de celular. Las media queries de la
+   parte 8 agregan lo necesario a medida que crece la pantalla.
+   ========================================================================== */
+
+/* ==========================================================================
+   1. VARIABLES
+   ========================================================================== */
+:root {
+  /* Paleta: neutros */
+  --crema: #f4f0ea; /* fondo general */
+  --blanco: #ffffff;
+  --tinta: #000000; /* texto y bordes */
+  --tinta-suave: rgba(0, 0, 0, 0.8); /* párrafos */
+  --tinta-tenue: rgba(0, 0, 0, 0.65); /* datos secundarios */
+
+  /* Paleta: acentos. Siempre llevan texto negro encima para tener contraste */
+  --amarillo: #ffe500;
+  --lima: #c1ff72;
+  --cian: #5eead4;
+  --rosa: #ff6fb5;
+
+  /* Tipografías */
+  --fuente-titulos: 'Space Grotesk', Arial, sans-serif;
+  --fuente-codigo: 'Space Mono', 'Courier New', monospace;
+
+  /* Estilo neobrutalista: borde grueso y sombra dura, sin difuminar */
+  --borde: 3px solid var(--tinta);
+  --borde-fino: 2px solid var(--tinta);
+  --sombra-chica: 2px 2px 0 var(--tinta);
+  --sombra: 4px 4px 0 var(--tinta);
+  --sombra-grande: 6px 6px 0 var(--tinta);
+
+  /* Alto aproximado del encabezado: lo usa scroll-margin-top.
+     En celular es más alto porque el menú ocupa dos filas. */
+  --alto-encabezado: 98px;
+}
+
+/* ==========================================================================
+   2. FUENTES (archivos locales: no dependen de internet)
+   ========================================================================== */
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('../fonts/space-grotesk-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('../fonts/space-grotesk-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Space Mono';
+  src: url('../fonts/space-mono-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Space Mono';
+  src: url('../fonts/space-mono-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* ==========================================================================
+   3. RESET
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* el ancho incluye padding y borde */
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ==========================================================================
+   4. TIPOGRAFÍA BASE
+   ========================================================================== */
+html {
+  scroll-behavior: smooth; /* desplazamiento suave entre anclas */
+}
+
+body {
+  background-color: var(--crema);
+  color: var(--tinta);
+  font-family: var(--fuente-titulos);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 30px;
+}
+
+h3 {
+  font-size: 18px;
+}
+
+/* Línea con aspecto de terminal. El ">" se agrega desde CSS porque es decorativo */
+.terminal {
+  color: var(--tinta-tenue);
+  font-family: var(--fuente-codigo);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.terminal::before {
+  content: '> ';
+  color: var(--rosa);
+}
+
+/* "</>" e "in": reemplazan a los logos de GitHub y LinkedIn */
+.glifo {
+  font-family: var(--fuente-codigo);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Foco visible para quien navega con teclado */
+a:focus-visible {
+  outline: 3px solid var(--tinta);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   5. LAYOUT
+   ========================================================================== */
+
+/* Centra el contenido y limita su ancho */
+.contenedor {
+  width: 100%;
+  max-width: 1024px;
+  margin: 0 auto;
+  padding-right: 16px;
+  padding-left: 16px;
+}
+
+.seccion {
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+
+/* Al llegar por un ancla, deja lugar para que el encabezado no tape el título */
+section[id],
+main {
+  scroll-margin-top: var(--alto-encabezado);
+}
+
+/* Enlace "Saltar al contenido".
+   Uso de position: fixed — espera fuera de la pantalla y baja al recibir foco */
+.saltar {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 30;
+  padding: 8px 16px;
+  border: var(--borde);
+  background-color: var(--amarillo);
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+
+.saltar:focus {
+  transform: translateY(0);
+}
+
+/* --- Fondo --------------------------------------------------------------- */
+
+/* Uso de position: fixed — la cuadrícula queda quieta detrás del contenido */
+.fondo {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  overflow: hidden;
+  /* Papel cuadriculado: líneas finas cada 20px y más marcadas cada 100px */
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.07) 1px, transparent 1px),
+    linear-gradient(rgba(0, 0, 0, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.14) 1px, transparent 1px);
+  background-size:
+    20px 20px,
+    20px 20px,
+    100px 100px,
+    100px 100px;
+}
+
+/* Uso de position: absolute — cada mancha se ubica respecto de .fondo */
+.mancha {
+  position: absolute;
+  width: 288px;
+  height: 288px;
+  border-radius: 50%;
+  opacity: 0.25;
+  filter: blur(64px);
+  animation: deriva 24s ease-in-out infinite;
+}
+
+.mancha--amarilla {
+  top: -96px;
+  left: -96px;
+  background-color: var(--amarillo);
+}
+
+.mancha--rosa {
+  top: 40px;
+  right: -80px;
+  background-color: var(--rosa);
+}
+
+.mancha--cian {
+  bottom: 40px;
+  left: -64px;
+  background-color: var(--cian);
+}
+
+.mancha--lima {
+  right: -96px;
+  bottom: -80px;
+  background-color: var(--lima);
+}
+
+/* --- Encabezado y menú --------------------------------------------------- */
+
+/* Uso de position: sticky — ocupa su lugar y se queda pegado arriba al bajar */
+.encabezado {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: var(--borde);
+  background-color: var(--crema);
+}
+
+/* Uso de flexbox — logo y botón en los extremos. En celular, flex-wrap manda
+   la lista de enlaces a una segunda fila */
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+}
+
+.menu__logo {
+  font-family: var(--fuente-codigo);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.menu__lista {
+  display: flex; /* uso de flexbox — enlaces en fila */
+  flex-wrap: wrap;
+  justify-content: space-between;
+  order: 1; /* va después del botón CV, en la segunda fila */
+  width: 100%;
+  margin-top: 8px;
+  border-top: 1px solid rgba(0, 0, 0, 0.15);
+  font-family: var(--fuente-codigo);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.menu__lista a {
+  display: block;
+  padding: 11px 0; /* agranda la zona táctil */
+}
+
+.menu__lista a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.menu__cv {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: var(--borde-fino);
+  background-color: var(--tinta);
+  color: var(--crema);
+  font-family: var(--fuente-codigo);
+  font-size: 12px;
+  font-weight: 700;
+  transition: transform 0.15s;
+}
+
+/* --- Pie de página ------------------------------------------------------- */
+.pie {
+  padding: 24px 0;
+  background-color: var(--tinta);
+  color: var(--crema);
+  font-family: var(--fuente-codigo);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* Uso de flexbox — apilado en celular, en los extremos desde 640px */
+.pie__contenido {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.pie__nota {
+  color: rgba(244, 240, 234, 0.7);
+}
+
+/* ==========================================================================
+   6. COMPONENTES
+   ========================================================================== */
+
+/* --- Título tipo sticker ------------------------------------------------- */
+.sticker {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 6px;
+  background-color: var(--blanco);
+  box-shadow: var(--sombra-grande);
+  transform: rotate(-2deg);
+  transition: transform 0.2s;
+}
+
+.sticker--derecha {
+  transform: rotate(2deg);
+}
+
+.sticker:hover {
+  transform: rotate(0) scale(1.04);
+}
+
+.sticker span {
+  display: block;
+  padding: 8px 20px;
+  border: var(--borde);
+}
+
+.sticker--chico {
+  font-size: 24px;
+}
+
+.sticker--rosa span {
+  background-color: var(--rosa);
+}
+
+.sticker--cian span {
+  background-color: var(--cian);
+}
+
+.sticker--lima span {
+  background-color: var(--lima);
+}
+
+/* --- Etiquetas (tecnologías y certificaciones) --------------------------- */
+
+/* Uso de flexbox — las etiquetas pasan de línea cuando no entran */
+.etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.etiquetas li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border: var(--borde-fino);
+  background-color: var(--blanco);
+  font-family: var(--fuente-codigo);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  text-transform: uppercase;
+}
+
+.etiquetas img {
+  padding: 2px;
+  border: var(--borde-fino);
+  background-color: var(--blanco);
+}
+
+.etiquetas--amarillas li {
+  background-color: var(--amarillo);
+}
+
+.etiquetas--limas li {
+  background-color: var(--lima);
+}
+
+.etiquetas--cianes li {
+  background-color: var(--cian);
+}
+
+.etiquetas--rosas li {
+  background-color: var(--rosa);
+}
+
+/* --- Cartel "Disponible para proyectos" ---------------------------------- */
+.disponible {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border: var(--borde-fino);
+  background-color: var(--crema);
+  font-family: var(--fuente-codigo);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.disponible--lima {
+  background-color: var(--lima);
+}
+
+/* Uso de position: relative — el punto es la referencia de su onda */
+.disponible__punto {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--tinta);
+}
+
+/* Uso de position: absolute — la onda se superpone exactamente al punto */
+.disponible__punto::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: var(--tinta);
+  animation: onda 1.5s ease-out infinite;
+}
+
+/* --- 1. Presentación ----------------------------------------------------- */
+
+/* Uso de flexbox — en celular la foto va arriba aunque en el HTML el texto esté
+   primero: así el h1 se lee antes que la imagen */
+.hero {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 40px;
+  padding-top: 48px;
+  padding-bottom: 64px;
+}
+
+.hero__texto {
+  width: 100%;
+  min-width: 0; /* permite que la cinta se recorte en vez de ensanchar la página */
+  text-align: center;
+}
+
+.hero__titulo {
+  margin-top: 16px;
+  font-size: clamp(26px, 9vw, 34px); /* se achica en pantallas muy angostas */
+  line-height: 1.05;
+}
+
+.hero__rol {
+  margin-top: 16px;
+  color: var(--tinta-suave);
+  font-family: var(--fuente-codigo);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.hero .terminal {
+  margin-top: 12px;
+}
+
+.hero__foto {
+  flex-shrink: 0;
+  width: 192px;
+  height: 192px;
+  border: var(--borde);
+  background-color: var(--rosa);
+  box-shadow: var(--sombra-grande);
+  animation: levitar 4s ease-in-out infinite;
+}
+
+.hero__foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Cinta en movimiento */
+.cinta {
+  margin-top: 32px;
+  overflow: hidden;
+  border-top: var(--borde-fino);
+  border-bottom: var(--borde-fino);
+  background-color: var(--blanco);
+  box-shadow: var(--sombra-chica);
+}
+
+.cinta__pista {
+  display: flex; /* uso de flexbox — una sola fila, sin pasar de línea */
+  width: max-content;
+  padding: 6px 0;
+  animation: cinta 16s linear infinite;
+}
+
+/* Se detiene al pasar el mouse y vuelve al inicio al llegar con el teclado */
+.cinta__pista:hover {
+  animation-play-state: paused;
+}
+
+.cinta__pista:focus-within {
+  animation: none;
+}
+
+.cinta__item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 6px; /* margen y no gap: así las dos mitades miden lo mismo */
+  padding: 4px 10px;
+  border: var(--borde-fino);
+  background-color: var(--blanco);
+  font-family: var(--fuente-codigo);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.cinta__item--lima {
+  background-color: var(--lima);
+}
+
+.cinta__item--cian {
+  background-color: var(--cian);
+}
+
+.cinta__item--tinta {
+  background-color: var(--tinta);
+  color: var(--crema);
+}
+
+/* Contorno hacia adentro, porque la cinta recorta lo que sobresale */
+.cinta__item:focus-visible {
+  outline-offset: -6px;
+}
+
+.cinta__item--tinta:focus-visible {
+  outline-color: var(--amarillo);
+}
+
+/* --- 2. Sobre mí --------------------------------------------------------- */
+.bio {
+  margin-top: 24px;
+  padding: 24px;
+  border: var(--borde);
+  background-color: var(--crema);
+  box-shadow: var(--sombra);
+  font-family: var(--fuente-codigo);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+/* En celular NO hay float: la foto va centrada arriba del texto, porque al lado
+   quedaría una columna de texto demasiado angosta */
+.bio__foto {
+  float: none;
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 16px;
+  border: var(--borde);
+  object-fit: cover;
+}
+
+/* Clearfix — un elemento flotado no cuenta para el alto de su contenedor.
+   Este pseudo-elemento lo obliga a crecer hasta cubrir la foto */
+.clearfix::after {
+  content: '';
+  display: block;
+  clear: both;
+}
+
+/* --- 3. Stack técnico ---------------------------------------------------- */
+
+/* Uso de flexbox — una columna en celular, dos desde 640px */
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  margin-top: 32px;
+}
+
+.skills__grupo {
+  width: 100%;
+}
+
+.skills__grupo h3 {
+  margin-bottom: 12px;
+}
+
+/* --- 4. Trayectoria ------------------------------------------------------ */
+
+/* Uso de flexbox — columnas apiladas en celular, lado a lado desde 768px */
+.trayectoria {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+/* Uso de position: relative — referencia para la línea vertical */
+.linea {
+  position: relative;
+  margin-top: 24px;
+  padding-left: 24px;
+}
+
+/* Uso de position: absolute — línea vertical pegada al borde izquierdo */
+.linea::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background-color: var(--tinta);
+}
+
+/* Uso de position: relative — referencia para el cuadrado de cada hito */
+.linea__hito {
+  position: relative;
+  margin-bottom: 32px;
+}
+
+.linea__hito:last-child {
+  margin-bottom: 0;
+}
+
+/* Uso de position: absolute — cuadrado centrado sobre la línea vertical */
+.linea__hito::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: -31px;
+  width: 16px;
+  height: 16px;
+  border: var(--borde-fino);
+  background-color: var(--amarillo);
+}
+
+.linea__hito--cian::before {
+  background-color: var(--cian);
+}
+
+.linea__periodo,
+.linea__lugar {
+  color: var(--tinta-tenue);
+  font-family: var(--fuente-codigo);
+  font-weight: 400;
+}
+
+.linea__periodo {
+  font-size: 12px;
+}
+
+.linea__lugar {
+  font-size: 14px;
+}
+
+.linea__detalle {
+  margin-top: 4px;
+  color: var(--tinta-suave);
+  font-size: 14px;
+}
+
+.linea .etiquetas {
+  margin-top: 8px;
+}
+
+/* --- 5. Proyectos -------------------------------------------------------- */
+
+/* Uso de flexbox — 1 tarjeta por fila en celular, 2 en tablet y 3 en desktop.
+   Las de una misma fila quedan del mismo alto (align-items: stretch, por defecto) */
+.proyectos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  margin-top: 32px;
+}
+
+/* Uso de flexbox — en columna, para poder empujar el botón al fondo */
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border: var(--borde);
+  background-color: var(--blanco);
+  box-shadow: var(--sombra);
+  transform: rotate(-1deg);
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+
+.tarjeta:nth-child(even) {
+  transform: rotate(1deg);
+}
+
+.tarjeta:hover {
+  box-shadow: var(--sombra-grande);
+  transform: translate(-2px, -2px);
+}
+
+.tarjeta__cabecera {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: var(--borde);
+}
+
+.tarjeta__cabecera h3 {
+  font-size: 20px;
+}
+
+.tarjeta__cabecera:hover h3 {
+  text-decoration: underline;
+}
+
+.tarjeta__cabecera img {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border: var(--borde-fino);
+  background-color: var(--blanco);
+  object-fit: cover;
+}
+
+.tarjeta__cabecera .tarjeta__icono {
+  padding: 8px;
+}
+
+.tarjeta--amarilla .tarjeta__cabecera {
+  background-color: var(--amarillo);
+}
+
+.tarjeta--lima .tarjeta__cabecera {
+  background-color: var(--lima);
+}
+
+.tarjeta--cian .tarjeta__cabecera {
+  background-color: var(--cian);
+}
+
+.tarjeta--rosa .tarjeta__cabecera {
+  background-color: var(--rosa);
+}
+
+.tarjeta__cuerpo {
+  display: flex;
+  flex: 1; /* ocupa todo el alto disponible */
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px;
+}
+
+.tarjeta__cuerpo p {
+  color: var(--tinta-suave);
+  font-size: 14px;
+}
+
+.tarjeta__enlace {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto; /* empuja el botón al fondo de la tarjeta */
+  padding: 6px 12px;
+  border: var(--borde-fino);
+  background-color: var(--blanco);
+  box-shadow: var(--sombra-chica);
+  font-family: var(--fuente-codigo);
+  font-size: 12px;
+  font-weight: 700;
+  transition: transform 0.15s;
+}
+
+/* --- 6. Contacto --------------------------------------------------------- */
+.contacto {
+  padding: 48px 24px;
+  border: var(--borde);
+  background-color: var(--amarillo);
+  box-shadow: var(--sombra-grande);
+  text-align: center;
+}
+
+/* Rosa sobre amarillo no se distingue: acá el ">" toma el color del texto */
+.contacto .terminal::before {
+  color: inherit;
+}
+
+.contacto h2 {
+  margin-top: 12px;
+}
+
+.contacto__texto {
+  max-width: 576px;
+  margin: 16px auto 24px;
+  color: var(--tinta-suave);
+  font-size: 14px;
+}
+
+.contacto__botones {
+  display: flex; /* uso de flexbox — botones centrados que pasan de línea */
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.boton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border: var(--borde);
+  background-color: var(--blanco);
+  box-shadow: var(--sombra);
+  font-weight: 700;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+
+.boton--lima {
+  background-color: var(--lima);
+}
+
+.boton--cian {
+  background-color: var(--cian);
+}
+
+.boton--tinta {
+  background-color: var(--tinta);
+  color: var(--crema);
+}
+
+/* Efecto común: el botón "se levanta" al pasar el mouse y "se hunde" al hacer clic */
+.boton:hover,
+.menu__cv:hover,
+.tarjeta__enlace:hover,
+.flotantes__boton:hover {
+  transform: translate(-2px, -2px);
+}
+
+.boton:hover {
+  box-shadow: var(--sombra-grande);
+}
+
+.boton:active,
+.menu__cv:active,
+.tarjeta__enlace:active,
+.flotantes__boton:active {
+  transform: translate(2px, 2px);
+}
+
+/* --- Botones de contacto rápido ------------------------------------------ */
+
+/* Uso de position: fixed — siempre en la esquina inferior derecha */
+.flotantes {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.flotantes__boton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: var(--borde);
+  box-shadow: var(--sombra);
+  transition: transform 0.15s;
+}
+
+.flotantes__boton--lima {
+  background-color: var(--lima);
+}
+
+.flotantes__boton--rosa {
+  background-color: var(--rosa);
+}
+
+/* ==========================================================================
+   7. ANIMACIONES
+   ========================================================================== */
+@keyframes cinta {
+  to {
+    transform: translateX(-50%); /* recorre la mitad: la otra mitad es idéntica */
+  }
+}
+
+@keyframes levitar {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes onda {
+  to {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+@keyframes deriva {
+  33% {
+    transform: translate(30px, -20px);
+  }
+  66% {
+    transform: translate(-20px, 25px);
+  }
+}
+
+/* ==========================================================================
+   8. RESPONSIVE (mobile first)
+   ========================================================================== */
+
+/* --- Celular grande y tablet chica --------------------------------------- */
+@media (min-width: 640px) {
+  .contenedor {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  h2 {
+    font-size: 36px;
+  }
+
+  .sticker--chico {
+    font-size: 24px;
+  }
+
+  .sticker span {
+    padding: 12px 24px;
+  }
+
+  .sticker--chico span {
+    padding: 10px 24px;
+  }
+
+  .hero__titulo {
+    font-size: 48px;
+  }
+
+  .hero__rol,
+  .contacto__texto {
+    font-size: 16px;
+  }
+
+  .hero__foto {
+    width: 224px;
+    height: 224px;
+  }
+
+  .bio {
+    padding: 32px;
+    font-size: 16px;
+  }
+
+  /* USO DE FLOAT — la foto se va a la izquierda y el texto la envuelve: corre
+     por el costado y, si sobra, sigue por debajo. Flexbox no puede hacer esto:
+     dejaría dos columnas separadas */
+  .bio__foto {
+    float: left;
+    margin: 4px 24px 8px 0;
+  }
+
+  /* Dos por fila: a cada una le toca la mitad, menos su parte del gap de 32px */
+  .skills__grupo,
+  .tarjeta {
+    width: calc((100% - 32px) / 2);
+  }
+
+  .contacto h2 {
+    font-size: 48px;
+  }
+
+  .pie__contenido {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+/* --- Tablet -------------------------------------------------------------- */
+@media (min-width: 768px) {
+  :root {
+    --alto-encabezado: 60px; /* el menú vuelve a una sola fila */
+  }
+
+  .menu {
+    flex-wrap: nowrap;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .menu__logo {
+    font-size: 18px;
+  }
+
+  .menu__lista {
+    gap: 24px;
+    order: 0; /* vuelve a su lugar, entre el logo y el botón */
+    width: auto;
+    margin-top: 0;
+    border-top: none;
+    font-size: 14px;
+  }
+
+  .menu__lista a {
+    padding: 6px 0;
+  }
+
+  .menu__cv {
+    font-size: 14px;
+  }
+
+  .hero {
+    flex-direction: row;
+    gap: 64px;
+    padding-top: 80px;
+  }
+
+  .hero__texto {
+    flex: 1;
+    text-align: left;
+  }
+
+  .hero__titulo {
+    font-size: 42px;
+  }
+
+  .trayectoria {
+    flex-direction: row;
+  }
+
+  .trayectoria__columna {
+    flex: 1;
+  }
+}
+
+/* --- Desktop ------------------------------------------------------------- */
+@media (min-width: 1024px) {
+  .hero__titulo {
+    font-size: 60px;
+  }
+
+  /* Tres por fila: hay dos espacios de 32px para repartir */
+  .tarjeta {
+    width: calc((100% - 64px) / 3);
+  }
+}
+
+/* ==========================================================================
+   9. ACCESIBILIDAD: MOVIMIENTO REDUCIDO
+   Respeta a quien pidió menos animaciones en su sistema operativo
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
