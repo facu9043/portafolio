@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Portafolio web: uso de IA - Facundo Benítez</title>
+    <!-- Fuente del PDF. Reutiliza la paleta y las tipografías del sitio -->
+    <link rel="stylesheet" href="documento-ia.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Portafolio web personal</h1>
+      <p>Documento de uso de inteligencia artificial</p>
+      <dl>
+        <dt>Estudiante</dt>
+        <dd>Facundo Ariel Benítez</dd>
+        <dt>Materia</dt>
+        <dd><mark>[COMPLETAR]</mark></dd>
+        <dt>Sitio online</dt>
+        <dd>
+          <a href="https://www.portafolio-facundo-benitez.com.ar/entrega-academica/index.html"
+            >www.portafolio-facundo-benitez.com.ar/entrega-academica/index.html</a
+          >
+        </dd>
+      </dl>
+    </header>
+
+    <h2>1. Tema del sitio</h2>
+    <p>
+      Portafolio profesional en formato onepage. Presenta mi perfil como desarrollador web full
+      stack junior y estudiante de ciberseguridad, y está dirigido a comercios, PYMES y empresas que
+      necesiten una herramienta digital. Tiene seis secciones: presentación, sobre mí, stack
+      técnico, trayectoria, proyectos y contacto.
+    </p>
+    <img src="captura.png" alt="Captura de la presentación del sitio en desktop" />
+
+    <h2>2. Herramienta de IA utilizada</h2>
+    <p>
+      <strong>Claude</strong>, de Anthropic, a través de Claude Code. La usé para el diseño
+      conceptual (paleta, tipografías y layout), para mejoras de UX y accesibilidad, y también como
+      asistente en la escritura del código HTML y CSS. El historial de git del proyecto registra esa
+      participación.
+    </p>
+
+    <h2>3. Ejemplos de prompts aplicados</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Prompt</th>
+          <th>Resultado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            «Agregá <code>float</code> de forma justificada. Por ejemplo, el avatar flotado a la
+            izquierda en "about" con el texto envolviéndolo […], con un clearfix. Asegurate de que
+            en mobile se desactive.»
+          </td>
+          <td>Foto flotada en "Sobre mí" desde 640 px y centrada arriba del texto en celular.</td>
+        </tr>
+        <tr>
+          <td>
+            «Agregá <code>scroll-behavior: smooth</code> y <code>scroll-margin-top</code> para que
+            el header no tape los títulos.»
+          </td>
+          <td>
+            Desplazamiento suave entre secciones, con un margen distinto en celular y desktop.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            «Mejoras de UX/accesibilidad: foco visible, contraste suficiente,
+            <code>aria-label</code>
+            en la navegación y orden lógico de títulos.»
+          </td>
+          <td>
+            Contorno de foco, enlace "Saltar al contenido", jerarquía de títulos corregida y
+            contraste mínimo de 6,4:1.
+          </td>
+        </tr>
+        <tr>
+          <td>«podrias acortar un porquito la descripcion?»</td>
+          <td>
+            La descripción que había propuesto la IA para Flow Vivid era más larga que las demás. La
+            versión corta emparejó las tarjetas.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>4. Justificación de las decisiones de diseño</h2>
+    <h3>Paleta de color</h3>
+    <p class="paleta">
+      <span class="crema">#f4f0ea</span>
+      <span class="amarillo">#ffe500</span>
+      <span class="lima">#c1ff72</span>
+      <span class="cian">#5eead4</span>
+      <span class="rosa">#ff6fb5</span>
+      <span class="tinta">#000000</span>
+    </p>
+    <p>
+      El fondo crema cansa menos la vista que el blanco puro y deja que resalten los cuatro acentos,
+      que diferencian secciones, categorías y proyectos. Sobre los acentos el texto es siempre
+      negro, para que se lea bien.
+    </p>
+    <h3>Combinación tipográfica</h3>
+    <p>
+      Space Grotesk, sin serifa y geométrica, se usa en títulos y descripciones. Space Mono, de
+      ancho fijo, se usa en el menú, las etiquetas y las líneas tipo terminal, y refuerza la
+      identidad de programación. Las dos comparten rasgos, así que contrastan sin desentonar.
+    </p>
+    <h3>Layout</h3>
+    <p>
+      El estilo es neobrutalista: bordes gruesos, sombras duras y tarjetas apenas inclinadas. Da una
+      identidad reconocible y marca con claridad qué es un bloque y qué es un botón. El armado es
+      mobile first: una columna en celular, dos en tablet y tres en desktop para los proyectos.
+      Flexbox ordena el menú, las tarjetas y el pie; <code>position</code> resuelve el menú fijo y
+      la línea de tiempo; y <code>float</code> integra la foto con el texto.
+    </p>
+    <h3>Qué ajusté sobre las propuestas de la IA</h3>
+    <ul>
+      <li>
+        Pedí conservar los textos y el diseño original, y hacer esta versión en una carpeta
+        separada, con CSS escrito y comentado en lugar del que genera Tailwind.
+      </li>
+      <li>
+        En la tarjeta de Flow Vivid cambié el nombre, acorté la descripción propuesta y sumé "Google
+        Cloud" a las herramientas.
+      </li>
+      <li><mark>[COMPLETAR: otro cambio o propuesta que descarté, y por qué]</mark></li>
+    </ul>
+  </body>
+</html>

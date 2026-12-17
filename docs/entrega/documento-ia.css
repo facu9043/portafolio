@@ -1,0 +1,154 @@
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('../../entrega-academica/fonts/space-grotesk-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('../../entrega-academica/fonts/space-grotesk-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+}
+
+@page {
+  size: A4;
+  margin: 16mm 18mm;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  font:
+    500 10pt/1.45 'Space Grotesk',
+    Arial,
+    sans-serif;
+  print-color-adjust: exact;
+}
+
+header {
+  padding: 12pt 16pt;
+  border: 2pt solid #000;
+  background-color: #ffe500;
+}
+
+h1 {
+  font-size: 22pt;
+  line-height: 1.2;
+}
+
+h2 {
+  margin: 14pt 0 5pt;
+  font-size: 14pt;
+  break-after: avoid;
+}
+
+h3 {
+  margin: 8pt 0 2pt;
+  font-size: 11pt;
+  break-after: avoid;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 1pt 12pt;
+  margin-top: 8pt;
+}
+
+dt {
+  font-weight: 700;
+}
+
+dd {
+  margin-left: 0;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  width: 100%;
+  margin-top: 8pt;
+  border: 1.5pt solid #000;
+}
+
+code {
+  font-family: 'Courier New', monospace;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+tr {
+  break-inside: avoid;
+}
+
+th,
+td {
+  width: 50%;
+  padding: 5pt 7pt;
+  border: 1pt solid #000;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background-color: #5eead4;
+}
+
+ul {
+  padding-left: 14pt;
+}
+
+li {
+  margin-top: 3pt;
+}
+
+.paleta {
+  display: flex;
+  margin: 4pt 0 6pt;
+}
+
+.paleta span {
+  flex: 1;
+  padding: 7pt 4pt;
+  border: 1pt solid #000;
+  font-size: 9pt;
+  text-align: center;
+}
+
+.crema {
+  background-color: #f4f0ea;
+}
+
+.amarillo {
+  background-color: #ffe500;
+}
+
+.lima {
+  background-color: #c1ff72;
+}
+
+.cian {
+  background-color: #5eead4;
+}
+
+.rosa {
+  background-color: #ff6fb5;
+}
+
+.tinta {
+  background-color: #000;
+  color: #fff;
+}
+
+mark {
+  background-color: #ff6fb5;
+}
